@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6f8">
+  <title>DriveShare | Car Sharing</title>
+  <link rel="stylesheet" href="/basic.css">
+  <script src="/ui_mediator.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <div class="nav wrap">
+      <a class="brand" href="/" aria-label="DriveShare home">DriveShare</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <button class="nav-link active" data-page="explore">Explore cars</button>
+        <button class="nav-link" data-page="trips">My trips</button>
+        <button class="nav-link" data-component="notifications" data-page="inbox">Inbox <span id="unread-dot" class="unread-dot" hidden></span></button>
+      </nav>
+      <div class="nav-actions">
+        <button class="host-link" id="host-button">List your car</button>
+        <span class="nav-divider"></span>
+        <button class="account-button" id="account-button"><span id="account-label">Log in</span></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section id="explore-page" class="page">
+      <div class="page-intro wrap">
+        <h1>Find a car</h1>
+        <p>Search local listings or list a car you own.</p>
+      </div>
+      <div class="search-wrap wrap">
+        <form id="search-form" class="search-bar">
+          <label class="search-field"><span>Location</span><input name="location" placeholder="City or area"></label>
+          <label class="search-field"><span>Start date and time</span><input type="datetime-local" name="start" aria-label="Start date and time"></label>
+          <label class="search-field"><span>End date and time</span><input type="datetime-local" name="end" aria-label="End date and time"></label>
+          <button class="search-button" type="submit">Search cars</button>
+        </form>
+      </div>
+      <div class="content wrap">
+        <div class="section-top">
+          <div><h2>Available cars</h2></div>
+          <div class="results-label" id="result-count"></div>
+        </div>
+        <div id="cars-grid" class="cars-grid"></div>
+      </div>
+    </section>
+    <section id="trips-page" class="page wrap interior" hidden></section>
+    <section id="inbox-page" data-component="notifications" class="page wrap interior" hidden></section>
+  </main>
+  <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="/">DriveShare</a><p>Peer-to-peer car sharing project</p></div></footer>
+  <dialog id="modal"><div id="modal-content"></div></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
